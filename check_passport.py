@@ -33,7 +33,7 @@ def fetch_open_passport_events(max_pages: int = 10) -> list[dict]:
         for page in range(1, max_pages + 1):
             resp = client.get(LIST_URL, params={"keyword": "", "sort_item": 1, "page": page})
             resp.raise_for_status()
-            resp.encoding = resp.apparent_encoding or "utf-8"
+            resp.encoding = resp.charset_encoding or "utf-8"
 
             soup = BeautifulSoup(resp.text, "html.parser")
             row_count = 0
